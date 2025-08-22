@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Connect</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h1>Community Connect</h1>
+            </div>
+            
+            <nav class="nav-desktop">
+                <button class="nav-btn active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-btn" data-page="posts">
+                    <i class="fas fa-file-text"></i>
+                    <span>Posts</span>
+                </button>
+                <button class="nav-btn" data-page="notices">
+                    <i class="fas fa-bell"></i>
+                    <span>Notices</span>
+                </button>
+                <button class="nav-btn" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </button>
+                <button class="nav-btn" data-page="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </button>
+                <button class="nav-btn" data-page="admin">
+                    <i class="fas fa-cog"></i>
+                    <span>Admin</span>
+                </button>
+            </nav>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="nav-mobile">
+            <button class="nav-btn-mobile active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn-mobile" data-page="posts">
+                <i class="fas fa-file-text"></i>
+                <span>Posts</span>
+            </button>
+            <button class="nav-btn-mobile" data-page="notices">
+                <i class="fas fa-bell"></i>
+                <span>Notices</span>
+            </button>
+            <button class="nav-btn-mobile" data-page="about">
+                <i class="fas fa-info-circle"></i>
+                <span>About</span>
+            </button>
+            <button class="nav-btn-mobile" data-page="contact">
+                <i class="fas fa-envelope"></i>
+                <span>Contact</span>
+            </button>
+            <button class="nav-btn-mobile" data-page="admin">
+                <i class="fas fa-cog"></i>
+                <span>Admin</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h2>Welcome to Community Connect</h2>
+                        <p>Building stronger communities through connection, communication, and collaboration.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="navigateTo('posts')">Join Discussions</button>
+                            <button class="btn-secondary" onclick="navigateTo('about')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Community Discussions</h3>
+                        <p>Engage in meaningful conversations with your neighbors and community members.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-bullhorn"></i>
+                        <h3>Important Notices</h3>
+                        <p>Stay updated with the latest community announcements and important information.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Connect & Collaborate</h3>
+                        <p>Build relationships and work together on community projects and initiatives.</p>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New Discussion: Neighborhood Watch Program</h4>
+                                <p>Community safety initiative discussion started by Sarah Johnson</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Notice: Community Garden Meeting</h4>
+                                <p>Monthly planning meeting scheduled for this Saturday</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Posts Page -->
+        <section id="posts" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Community Posts</h2>
+                    <button class="btn-primary" onclick="toggleCreatePost()">
+                        <i class="fas fa-plus"></i> Create Post
+                    </button>
+                </div>
+                
+                <div id="create-post" class="create-post-form hidden">
+                    <h3>Create New Post</h3>
+                    <form id="post-form">
+                        <input type="text" id="post-title" placeholder="Post Title" required>
+                        <textarea id="post-content" placeholder="Share your thoughts..." required></textarea>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Publish Post</button>
+                            <button type="button" class="btn-secondary" onclick="toggleCreatePost()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="posts-list" class="posts-list">
+                    <!-- Posts will be dynamically added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Notices Page -->
+        <section id="notices" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>Community Notices</h2>
+                </div>
+                
+                <div class="notices-list">
+                    <div class="notice-item priority-high">
+                        <div class="notice-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Water Main Maintenance</h3>
+                            <span class="notice-date">Dec 15, 2024</span>
+                        </div>
+                        <p>Scheduled water main maintenance on Oak Street. Water service may be interrupted from 9 AM to 3 PM.</p>
+                    </div>
+                    
+                    <div class="notice-item priority-medium">
+                        <div class="notice-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Community Garden Meeting</h3>
+                            <span class="notice-date">Dec 20, 2024</span>
+                        </div>
+                        <p>Monthly community garden planning meeting. All residents welcome to participate in planning next season's activities.</p>
+                    </div>
+                    
+                    <div class="notice-item priority-low">
+                        <div class="notice-header">
+                            <i class="fas fa-calendar"></i>
+                            <h3>Holiday Event Planning</h3>
+                            <span class="notice-date">Dec 25, 2024</span>
+                        </div>
+                        <p>Join us in planning our annual holiday celebration. Volunteers needed for decoration and food coordination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-header">
+                        <h2>About Community Connect</h2>
+                        <p class="about-subtitle">Bringing neighbors together in the digital age</p>
+                    </div>
+                    
+                    <div class="about-sections">
+                        <div class="about-section">
+                            <h3>Our Mission</h3>
+                            <p>Community Connect is dedicated to fostering stronger neighborhood relationships through digital communication and collaboration. We believe that connected communities are safer, friendlier, and more resilient.</p>
+                        </div>
+                        
+                        <div class="about-section">
+                            <h3>What We Do</h3>
+                            <ul>
+                                <li>Facilitate community discussions and idea sharing</li>
+                                <li>Distribute important neighborhood announcements</li>
+                                <li>Organize local events and volunteer opportunities</li>
+                                <li>Support local businesses and community initiatives</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="about-section">
+                            <h3>Join Our Community</h3>
+                            <p>Whether you're a long-time resident or new to the neighborhood, Community Connect welcomes everyone. Together, we can build a stronger, more connected community for all.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h4>500+</h4>
+                            <p>Active Members</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>1,200+</h4>
+                            <p>Discussions</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50+</h4>
+                            <p>Events Organized</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Get In Touch</h2>
+                        <p>Have questions, suggestions, or need help? We'd love to hear from you!</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@communityconnect.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Address</h4>
+                                    <p>123 Community Lane<br>Neighborhood City, NC 12345</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="contact-form" class="contact-form">
+                        <h3>Send us a message</h3>
+                        <div class="form-group">
+                            <input type="text" id="contact-name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contact-email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contact-subject" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="admin" class="page">
+            <div class="container">
+                <div class="admin-header">
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage community content and settings</p>
+                </div>
+                
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3>1,234</h3>
+                            <p>Total Members</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-comments"></i>
+                        <div>
+                            <h3>856</h3>
+                            <p>Posts</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-bell"></i>
+                        <div>
+                            <h3>23</h3>
+                            <p>Active Notices</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="admin-actions">
+                    <div class="admin-section">
+                        <h3>Quick Actions</h3>
+                        <div class="admin-buttons">
+                            <button class="btn-primary" onclick="showAdminModal('add-notice')">
+                                <i class="fas fa-plus"></i> Add Notice
+                            </button>
+                            <button class="btn-secondary" onclick="showAdminModal('manage-users')">
+                                <i class="fas fa-users-cog"></i> Manage Users
+                            </button>
+                            <button class="btn-secondary" onclick="showAdminModal('settings')">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-section">
+                        <h3>Recent Activity</h3>
+                        <div class="admin-activity">
+                            <div class="admin-activity-item">
+                                <span class="activity-time">2 hours ago</span>
+                                <p>New user registration: john.doe@email.com</p>
+                            </div>
+                            <div class="admin-activity-item">
+                                <span class="activity-time">4 hours ago</span>
+                                <p>Post flagged for review: "Neighborhood concerns"</p>
+                            </div>
+                            <div class="admin-activity-item">
+                                <span class="activity-time">1 day ago</span>
+                                <p>Notice published: "Community Garden Meeting"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Community Connect</h3>
+                    </div>
+                    <p>Building stronger communities through connection and collaboration.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('posts')">Posts</a></li>
+                        <li><a href="#" onclick="navigateTo('notices')">Notices</a></li>
+                        <li><a href="#" onclick="navigateTo('about')">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@communityconnect.com</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Community Lane</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
